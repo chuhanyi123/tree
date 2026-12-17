@@ -23,7 +23,7 @@ onresize=resize;resize();style();
 const tree=arr(16800,i=>{let h=sqrt(R()),a=R()*T,b=h*9%1,k=R(),r=.328*h*(.73+.27*b**.65)*(.35+.65*R()**.36)*(1+.095*sin(11*a+Math.floor(h*9)*3)+.04*cos(23*a));return [h,a,r,R(),R()*T,k<.56?0:k<.945?1:2,R()**5,R(),R()*T,sqrt(R()),R()-.5]});
 const floor=arr(9600,i=>[R()*T,.025+R()**1.55*1.23,R(),R(),R()-.5]),snow=arr(790,i=>[R(),R(),R(),R()*T]),ribbon=arr(4900,i=>[R(),(R()+R()-1)*(i%4?.014:.056),R()*T]);
 function flare(x,y,r,a){g.save();g.translate(x,y);g.globalAlpha=cl(a);g.fillStyle='#fff8df';g.beginPath();for(let i=0;i<16;i++){let l=i%2?.042:i%4?.23:i%8?.82:1;g.lineTo(r*l*cos(i*PI/8),r*l*sin(i*PI/8))}g.fill();g.restore()}
-const cues=[[4.5,.82,.29,0],[6,.15,.73,2],[8.5,.83,.45,1],[9,.72,.21,0],[11.5,.29,.17,2],[14.18,.79,.29,0],[14.5,.18,.38,1],[16.7,.145,.28,0],[17.15,.86,.25,2],[19.3,.12,.65,2],[19.65,.89,.62,0],[22,.82,.3,1]];
+const cues=[[.85,.19,.29,2],[1.13,.81,.31,0],[3.28,.79,.29,0],[3.55,.18,.38,1],[5.6,.84,.5,2],[6,.14,.24,0],[8.2,.8,.24,1],[10.8,.16,.49,2],[11.1,.84,.46,0]];
 function fire(x,y){bursts.push([performance.now(),x,y]);bursts=bursts.slice(-4);bang(x/W)}
 function boom(x,y,t,k){
 if(t<-.7||t>2.65)return;
@@ -39,30 +39,30 @@ const script=new Path2D('M47 48 C15 50 59 8 76 8 C91 8 46 71 37 65 C24 56 84 24 
 function title(a){g.save();g.translate(W*(small?.5:.207),H*(small?.105:.413));let s=Math.min(W*(small?.00115:.000846),H*.00163);g.scale(s,s);g.translate(-144,-80);g.rotate(-.065);g.globalAlpha=cl(a);g.lineCap='round';g.lineJoin='round';g.strokeStyle=['#fff2d6','#e9faff','#ffe0db'][theme];g.shadowBlur=13;g.shadowColor=['#ffb250','#77bcff','#ff8992'][theme];g.lineWidth=2.65;g.stroke(script);g.restore()}
 function render(t){
 n=0;if(gl)gl.clear(gl.COLOR_BUFFER_BIT);else{ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle='#010204';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='lighter'}
-g.clearRect(0,0,W,H);let u=S/680,rot=t*.262+angle,scatter=E((t-17)/2.3)*(1-E((t-21)/1.55)),greeting=E((t-13)/1.35)*(1-E((t-16.55)/1.1)),show=E((t-1.4)/3.1)*(1-scatter),startUp=E((t-1.35)/3.2),end=1-E((t-22.65)/1.35),cy=Y+S;X=W*(.5+(small?0:.066)*(1-E((t-11.8)/2.3)*(1-E((t-21)/1.6))));
+g.clearRect(0,0,W,H);let u=S/680,rot=t*.262+angle,scatter=E((t-9.4)/1.75)*(1-E((t-12)/2)),greeting=E((t-2.1)/.8)*(1-E((t-6)/.8)),show=1-scatter,startUp=hasLoop?1:E((t+.35)/1.45),end=1,cy=Y+S;X=W*(.5+(small?0:.066)*(E((t-6)/1.3)*(1-E((t-9)/1.45))));
 for(let [x,y,k,a] of snow){let v=k**6,px=x*W+S*.023*cos(t*.4+a),py=H*((y+t*(.006+.063*v))%1);pt(px,py,(4+22*v)*u,2,.22+.44*v+.19*sin(t*1.6+a));if(k>.983)flare(px,py,u*7,.48)}
 for(let i=0;i<floor.length*quality;i++){let [a,r,k,v,j]=floor[i],f=a+rot*.56+r*5,l=r*(1+.025*sin(f*4-r*18+t)),z=l*sin(f),d=1/(1-.24*z),x=X+S*d*l*cos(f),y=cy+S*d*(.137*z+.023+j*.036);pt(x,y,u*d*(5+14*k**6),v<.2?2:v<.65?0:1,(.44+.38*sin(t*2+a*9+r*11))*(1.1-r*.8)*(.6+.4*end))}
 for(let i=0;i<1800*quality;i++){let f=i/1800,a=f*19+rot,r=.11+.82*f;pt(X+S*r*cos(a),cy+S*(.14*r*sin(a)+.024+.018*sin(i*55)),u*(5+5*sin(i*17)),i%3?1:0,.57*(1-f*.76))}
-for(let i=0;i<tree.length*quality;i++){let [h,a,r,k,q,col,size,j,phi,v,m]=tree[i],f=E((t-1.15-1.92*(1-h)-k*.39)/1.38)*end,l=E(scatter*1.35-j*.35),b=a+rot+3*(1-f)+l*2.4+sin(t+q)*.017,rad=r*f+(.08+.74*v)*(1-f),z=rad*sin(b),d=1/(1-.59*z),x=X+S*rad*cos(b)*d,y=Y+S*(.54+((h-.54)*f+.46*(1-f)+.036*z+.014*sin(q+t*.7)*f)*d);
+for(let i=0;i<tree.length*quality;i++){let [h,a,r,k,q,col,size,j,phi,v,m]=tree[i],f=hasLoop?1:E((t+.63-.84*(1-h)-k*.18)/.85)*end,l=E(scatter*1.35-j*.35),b=a+rot+3*(1-f)+l*2.4+sin(t+q)*.017,rad=r*f+(.08+.74*v)*(1-f),z=rad*sin(b),d=1/(1-.59*z),x=X+S*rad*cos(b)*d,y=Y+S*(.54+((h-.54)*f+.46*(1-f)+.036*z+.014*sin(q+t*.7)*f)*d);
 let depth=cl(.52+z*1.6),A=(.35+1.07*depth)*(.26+.74*sin(q+t*(.7+k))**2)*(.4+.6*f),sz=u*(4.9+size*13+32*(i%169===0))*d;
-if(l>0){let a=phi+t*.12+.55*v*l,r=.73*v*(1+.09*(t-19)),tx=W*(.5+r*cos(a)),ty=H*(.5+r*1.32*sin(a)+m*.29);x+=(tx-x)*l;y+=(ty-y)*l;A*=1-.3*l;if(i%116===0)flare(x,y,u*24,l*A)}
+if(l>0){let a=phi+t*.12+.55*v*l,r=.73*v*(1+.09*(t-11)),tx=W*(.5+r*cos(a)),ty=H*(.5+r*1.32*sin(a)+m*.29);x+=(tx-x)*l;y+=(ty-y)*l;sz*=1+l*(.24+.22*sin(q+4*t));A*=1-.3*l;if(i%116===0)flare(x,y,u*24,l*A)}
 pt(x,y,sz,col,A);if(i%347===0)flare(x,y,u*21,cl(A*1.65)*show);
 if(i%6===0&&h>.67)pt(x+u*5*sin(y+t*2),2*cy-y,sz*1.8,col,A*.33*show)}
 for(let i=0;i<ribbon.length*quality;i++){let [h,j,k]=ribbon[i],a=h*29-rot*1.5+.34*sin(h*11),r=(.34*h+.012+j)*(1+.024*sin(k+t)),z=r*sin(a),d=1/(1-.59*z),x=X+S*r*cos(a)*d,y=Y+S*(.54+(h-.54+.036*z+j*.56)*d),A=(.59+.34*sin(a))*(.8+.22*cos(k+t*3))*E((startUp+h-1)*9)*(1-scatter)*end;
 pt(x,y,u*(i%6?9:19)*d,i%3?1:0,A);if(i%19===0)pt(x,y,u*52,0,A*.16);if(i%141===0)flare(x,y,u*16,A)}
-let peak=E((t-3.6)/.78)*(1-scatter)*end;
+let peak=hasLoop?1-scatter:E((t-.56)/.54)*(1-scatter)*end;
 pt(X,Y,S*.52,0,peak*.47);pt(X,Y,S*.18,1,peak);flare(X,Y,u*(60+7*sin(4*t)),peak);
-if(t<4.5){for(let i=0;i<190;i++){let f=cl((t-i*.002)/1.3),x=W*.07+(X-W*.07)*f,y=H*.055+(cy-H*.055)*f*f;pt(x,y,u*(17-i*.07),1,(1-i/190)*(1-E((t-1.25)/.2)))}pt(X,cy,S*.68,0,exp(-((t-1.32)**2)*18))}
+
 if(scatter){pt(W/2,H/2,S*.76,0,.48*scatter);flare(W/2,H/2,u*95,scatter)}for(let [s,x,y,k] of cues)boom(W*x,H*y,t-s,k);
 for(let [s,x,y] of bursts)boom(x,y,(performance.now()-s)/1000,0);
-flush();title(E((t-3.1)/2)*(1-E((t-11.8)/1.5))*end);
+flush();title(E((t-6.42)/.75)*(1-E((t-9)/.8))*end);
 if(greeting){g.save();g.translate(W/2,H*.46);let b=g.createRadialGradient(0,0,0,0,0,H*.36);b.addColorStop(0,'#030208');b.addColorStop(.35,'#050309eb');b.addColorStop(1,'#05030900');g.globalAlpha=greeting*.69;g.fillStyle=b;g.fillRect(-W/2,-H,W,H*2);g.fillStyle='#ffebbb';for(let i=0;i<targets.length;i++){let [x,y]=targets[i],r=(1-greeting)**2*S*(.5+.5*sin(i*76)),d=Math.max(1.25,H*.0039);g.globalAlpha=greeting*(.76+.24*sin(i+t*5));g.fillRect(x+r*sin(i),y+r*cos(i),d,d)}g.globalAlpha=greeting;g.shadowColor='#ffb442';g.shadowBlur=10;g.textAlign='center';g.font=Math.min(H*.058,W*.087)+'px "KaiTi",serif';g.fillText('圣 诞 快 乐',0,H*.157);if(sign){g.font=H*.032+'px serif';g.fillText(sign,0,H*.235,W*.8)}g.restore()}
 }
-let prev=-1;function draw(n){requestAnimationFrame(draw);if(n-last<26)return;let t=Math.max(0,n-start)/1000%24;sync(t);if(mode===1&&Math.floor(t*2)!==prev){prev=Math.floor(t*2);play(prev)}last=n;render(t)}
+let hasLoop=false,prev=-1;function draw(n){requestAnimationFrame(draw);if(n-last<26)return;let t=Math.max(0,n-start)/1000%14;hasLoop=n-start>=14000;sync(t);if(mode===1&&Math.floor(t*2)!==prev){prev=Math.floor(t*2);play(prev)}last=n;render(t)}
 palette.onclick=()=>{theme=(theme+1)%3;style();try{localStorage.setItem("noel-theme",theme)}catch{}controls()};let drag=null;c.onpointerdown=e=>{drag=[e.clientX,angle]};c.onpointermove=e=>{if(drag)angle=drag[1]+(e.clientX-drag[0])*6/W};c.onpointercancel=()=>drag=null;
 function controls(){menu.style.opacity=1;menu.style.pointerEvents='auto';clearTimeout(timer);timer=setTimeout(()=>{menu.style.opacity=0;menu.style.pointerEvents='none'},3300)}
 function restart(){start=performance.now();last=-1;bursts=[]}
-c.onpointerup=e=>{if(!ac)audioMode(1);let d=drag;drag=null;if(d&&Math.abs(e.clientX-d[0])>8)return;controls();let n=performance.now();if(n-tap<320)restart();else fire(e.clientX,e.clientY,[0,1,4,6][Math.floor(R()*4)]);tap=n};replay.onclick=restart;edit.onclick=()=>box.showModal();box.onclose=()=>{if(box.returnValue==='ok'){words=msg.value.trim()||'雨子宝宝';sign=who.value.trim();letters();try{localStorage.setItem('rain-wish-v1',JSON.stringify([words,sign]))}catch{}start=performance.now()-13500;last=-1}controls()};
+c.onpointerup=e=>{if(!ac)audioMode(1);let d=drag;drag=null;if(d&&Math.abs(e.clientX-d[0])>8)return;controls();let n=performance.now();if(n-tap<320)restart();else fire(e.clientX,e.clientY,[0,1,4,6][Math.floor(R()*4)]);tap=n};replay.onclick=restart;edit.onclick=()=>box.showModal();box.onclose=()=>{if(box.returnValue==='ok'){words=msg.value.trim()||'雨子宝宝';sign=who.value.trim();letters();try{localStorage.setItem('rain-wish-v1',JSON.stringify([words,sign]))}catch{}start=performance.now()-2150;last=-1}controls()};
 full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{full.textContent='浏览器限制全屏'}};
 let ac,on=false,noise,bus,mode=0,clock=-1;
 function initSound(){if(ac)return;ac=new AudioContext();bus=ac.createDynamicsCompressor();bus.threshold.value=-16;bus.ratio.value=6;bus.connect(ac.destination);noise=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate);let data=noise.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=2*Math.random()-1}
