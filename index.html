@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星落北境</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星落北境 · 星河转场</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#010206;color:#ffedcd;overflow:hidden;font:16px system-ui}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}#scene{mix-blend-mode:screen}#ink{pointer-events:none}nav{position:fixed;bottom:4%;right:3%;display:flex;gap:6px;transition:opacity .45s}button,input,dialog{font:inherit;background:#0b0c12eb;color:inherit;border:1px solid #ffdea044;border-radius:25px;padding:12px 16px}button{cursor:pointer}dialog{padding:26px;color:#ffe9c6}dialog::backdrop{background:#000a}input{display:block;margin:16px 0;width:min(66vw,300px)}@media(max-width:620px){nav{left:0;right:0;justify-content:center}button{padding:12px 10px;font-size:13px}}</style>
 <canvas id="fjord"></canvas><canvas id="veil" style="mix-blend-mode:screen"></canvas><canvas id="scene"></canvas><canvas id="ink"></canvas><nav id="menu"><button id="music">♫ 开启声音</button><button id="palette">香槟金</button><button id="edit">祝福</button><button id="replay">重播</button><button id="full">全屏</button></nav>
 <dialog id="box"><form method="dialog">圣诞祝福<input id="msg" maxlength="16" placeholder="雨子宝宝"><input id="who" maxlength="12" placeholder="署名（可选）"><button value="ok">点亮祝福</button> <button value="no">取消</button></form></dialog>
@@ -17,7 +17,7 @@ if(ctx){ctx.globalAlpha=cl(a);ctx.drawImage(tex[k],x-r/2,y-r/2,r,r);return}
 let v=themes[theme][k+1];buf[n++]=2*x/W-1;buf[n++]=1-2*y/H;buf[n++]=Math.max(3,r*D);buf[n++]=v[0]*a;buf[n++]=v[1]*a;buf[n++]=v[2]*a}
 function flush(){if(gl){gl.bufferData(gl.ARRAY_BUFFER,buf.subarray(0,n),gl.DYNAMIC_DRAW);gl.drawArrays(gl.POINTS,0,n/6)}}
 let frost=[],targets=[];
-function letters(){let a=document.createElement('canvas');a.width=1500;a.height=185;let p=a.getContext('2d');p.textAlign='center';p.fillStyle='white';p.font='500 '+Math.min(130,1400/words.length)+'px "KaiTi",serif';p.fillText(words,750,145);let d=p.getImageData(0,0,1500,185).data;targets=[];let f=Math.min(W*.83/Math.min(1490,words.length*136),Math.min(W*(small?.64:.385)/Math.max(400,words.length*132),H*(small?.001:.00122)));for(let y=0;y<185;y+=3)for(let x=0;x<1500;x+=3)if(d[(y*1500+x)*4+3]>70)targets.push([(x-750)*f,(y-95)*f]);p.clearRect(0,0,1500,185);p.font='bold 130px "KaiTi",serif';[...'圣诞快乐'].forEach((c,i)=>p.fillText(c,750+(i-1.5)*171,145));d=p.getImageData(0,0,1500,185).data;frost=[];for(let y=0;y<185;y+=4)for(let x=390;x<1110;x+=4)if(d[(y*1500+x)*4+3]>60)frost.push([x-750,y-95]);if(!targets.length)targets=[[0,0]]}
+function letters(){let a=document.createElement('canvas');a.width=1500;a.height=185;let p=a.getContext('2d');p.textAlign='center';p.fillStyle='white';p.font='500 '+Math.min(130,1400/words.length)+'px "KaiTi",serif';p.fillText(words,750,145);let d=p.getImageData(0,0,1500,185).data;targets=[];let f=Math.min(W*.83/Math.min(1490,words.length*136),Math.min(W*(small?.77:.61)/Math.max(400,words.length*132),H*(small?.00125:.00156)));for(let y=0;y<185;y+=3)for(let x=0;x<1500;x+=3)if(d[(y*1500+x)*4+3]>70)targets.push([(x-750)*f,(y-95)*f]);p.clearRect(0,0,1500,185);p.font='bold 130px "KaiTi",serif';[...'圣诞快乐'].forEach((c,i)=>p.fillText(c,750+(i-1.5)*171,145));d=p.getImageData(0,0,1500,185).data;frost=[];for(let y=0;y<185;y+=4)for(let x=390;x<1110;x+=4)if(d[(y*1500+x)*4+3]>60)frost.push([x-750,y-95]);if(!targets.length)targets=[[0,0]]}
 function resize(){W=innerWidth;H=innerHeight;D=Math.min(2,devicePixelRatio||1,2200/W);small=W/H<1.23;S=Math.min(H*(small?.52:.73),W*.94);X=W*(small?.5:.566);Y=H*(small?.344:.124);for(let a of [c,ink]){a.width=W*D;a.height=H*D}g.setTransform(D,0,0,D,0,0);if(gl)gl.viewport(0,0,c.width,c.height);else ctx.setTransform(D,0,0,D,0,0);letters();land()}
 function land(){
 let a=$('fjord'),b=a.getContext('2d');a.width=W;a.height=H;
@@ -44,7 +44,7 @@ onresize=resize;resize();style();
 const tree=arr(24600,i=>{let row=Math.floor(sqrt(R())*10),level=(row+1)/10,branch=Math.floor(R()*19),a=branch*T/19+row*2.4,run=R()**.65,side=(R()-.5)*2,tip=R(),h=level-.112+.133*run-.046*run**5+.024*side**2+.015*sin(branch*13+row)+.015*tip,r=.38*level*(.1+.9*run),k=R();return [Math.max(.012,h),a+side*(.045+.18*(1-run))+.02*sin(24*run),r,k,R()*T,k<.58?0:k<.9?1:2,R()**7,R(),R()*T,R(),R()]});
 const floor=arr(9600,i=>[R()*T,.025+R()**1.55*1.23,R(),R(),R()-.5]),snow=arr(790,i=>[R(),R(),R(),R()*T]),ribbon=arr(4900,i=>[R(),(R()+R()-1)*(i%4?.014:.056),R()*T]);
 function flare(x,y,r,a){g.save();g.translate(x,y);g.globalAlpha=cl(a);g.fillStyle='#fff8df';g.beginPath();for(let i=0;i<16;i++){let l=i%2?.042:i%4?.23:i%8?.82:1;g.lineTo(r*l*cos(i*PI/8),r*l*sin(i*PI/8))}g.fill();g.restore()}
-const cues=[[.8,.15,.245,2],[1.21,.89,.24,0],[3.6,.474,.168,1],[6,.905,.39,0],[7.5,.13,.18,2],[9.85,.2,.37,0],[10.25,.37,.26,1],[10.62,.89,.48,2],[11,.115,.26,1],[11.32,.495,.175,0],[12.35,.31,.37,2]];
+const cues=[[.8,.15,.245,2],[1.21,.89,.24,0],[3.45,.15,.31,1],[3.8,.85,.29,0],[6.5,.87,.31,2],[9.85,.2,.37,0],[10.25,.77,.26,1],[10.62,.89,.48,2],[11,.115,.26,1],[11.32,.73,.175,0],[12.35,.31,.37,2]];
 function fire(x,y){bursts.push([performance.now(),x,y]);bursts=bursts.slice(-4);bang(x/W)}
 function boom(x,y,t,k){
 if(t<-.7||t>2.65)return;
@@ -60,45 +60,45 @@ if(!j&&i%4===0&&t>.37){for(let m=0;m<6;m++){let s=(t-.37)*S*.063;pt(xx+cos(m+i)*
 
 function render(t){
 n=0;if(gl)gl.clear(gl.COLOR_BUFFER_BIT);else{ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle='#010204';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='lighter'}
-g.clearRect(0,0,W,H);let u=S/680,rot=t*T/14+angle,scatter=0,greeting=E((t-1.4)/1.15)*(1-E((t-8.75)/1.05)),show=1-scatter,startUp=hasLoop?1:E((t+.35)/1.45),end=1,cy=Y+S;X=W*(small?.5:.687);let center=W*(small?.5:.242);curtain(t);let pulse=exp(-((t-10.65)**2)*3);
+g.clearRect(0,0,W,H);let u=S/680,rot=t*T/14+angle,scatter=E((t-1.46)/1.31)*(1-E((t-7.65)/1.86)),greeting=E((t-1.4)/1.15)*(1-E((t-7.45)/1.05)),show=1-scatter,startUp=hasLoop?1:E((t+.35)/1.45),end=1,cy=Y+S;X=W*.5;let center=W*.5;curtain(t);let pulse=exp(-((t-10.65)**2)*3);
 for(let [x,y,k,a] of snow){let v=k**6,px=x*W+S*.023*cos(t*.4+a),py=H*((y+t*(.006+.063*v))%1);pt(px,py,(4+22*v)*u,2,.22+.44*v+.19*sin(t*1.6+a));if(k>.983)flare(px,py,u*7,.48)}
 for(let i=0;i<floor.length*quality;i++){let [a,r,k,v,j]=floor[i],f=a+rot*.56+r*5,l=r*(1+.025*sin(f*4-r*18+t)),z=l*sin(f),d=1/(1-.24*z),x=X+S*d*l*cos(f),y=cy+S*d*(.137*z+.023+j*.036);pt(x,y,.7*u*d*(5+14*k**6),v<.2?2:v<.65?0:1,(.44+.38*sin(t*2+a*9+r*11))*(1.1-r*.8)*(.6+.4*end))}
 for(let i=0;i<1800*quality;i++){let f=i/1800,a=f*19+rot,r=.11+.82*f;pt(X+S*r*cos(a),cy+S*(.14*r*sin(a)+.024+.018*sin(i*55)),u*(5+5*sin(i*17)),i%3?1:0,.57*(1-f*.76))}
 for(let i=0;i<tree.length*quality;i++){let [h,a,r,k,q,col,size,j,phi,v,m]=tree[i],f=hasLoop?1:E((t+.28-.85*(1-h)-k*.18)/.85)*end,l=E(scatter*1.35-j*.35),b=a+rot+3*(1-f)+l*2.4+sin(t+q)*.017,rad=r*f+(.08+.74*v)*(1-f),z=rad*sin(b),d=1/(1-.31*z),x=X+S*rad*cos(b)*d,y=Y+S*(.54+((h-.54)*f+.46*(1-f)+.036*z+.005*sin(q+t*.7)*f)*d);
 let depth=cl(.52+z*1.6),A=(.35+1.07*depth)*(.26+.74*sin(q+t*(.7+k))**2)*(.4+.6*f),sz=u*(4.9+size*11+32*(i%169===0))*d;A*=.87+3.45*exp(-(((1-h)-(t-9.5)*.8)**2)*108)+pulse*.42;
-if(l>0){let a=phi+t*.12+.55*v*l,r=.73*v*(1+.09*(t-11)),tx=W*(.5+r*cos(a)),ty=H*(.5+r*1.32*sin(a)+m*.29);x+=(tx-x)*l;y+=(ty-y)*l;sz*=1+l*(.24+.22*sin(q+4*t));A*=1-.3*l;if(i%116===0)flare(x,y,u*24,l*A)}
+if(l>0){let az=phi+t*.18+l*.9,r=.32+.54*v,tx=W*(.5+r*cos(az)),ty=H*(.47+r*.92*sin(az)+.15*(m-.5)),arc=sin(l*PI);x+=(tx-x)*l+S*.13*arc*sin(phi);y+=(ty-y)*l-S*.19*arc;sz*=1+.6*arc;A*=1-.68*l;if(i%18===0&&arc>.03)for(let b=1;b<6;b++)pt(x+(t<5?-1:1)*b*arc*(tx-X)*.013,y+(t<5?-1:1)*b*arc*(ty-H*.47)*.013,sz*.78,col,A*(1-b/6))}
 pt(x,y,sz,col,A);if(i%347===0)flare(x,y,u*21,cl(A*1.65)*show);
 if(i%6===0&&h>.67)pt(x+u*5*sin(y+t*2),2*cy-y,sz*1.8,col,A*.33*show)}
 for(let i=0;i<ribbon.length*quality;i++){let [h,j,k]=ribbon[i],a=h*36-rot*2,r=(.407*h+.014+j*.24)*(1+.0*sin(k+t)),z=r*sin(a),d=1/(1-.18*z),x=X+S*r*cos(a)*d,y=Y+S*(.54+(h-.54+.092*z+j*.17)*d),A=(.36+.36*sin(a))*(.8+.22*cos(k+t*3))*E((startUp+h-1)*9)*(1-scatter)*end;
 pt(x,y,u*(i%6?6:13)*d,i%3?1:0,A);if(i%19===0)pt(x,y,u*52,0,A*.16);if(i%141===0)flare(x,y,u*16,A)}
-for(let i=0;i<440;i++){let h=i/440,a=h*36-rot*2,r=.407*h+.014,z=r*sin(a),d=1/(1-.18*z),x=X+S*r*cos(a)*d,y=Y+S*(.54+(h-.54+.092*z)*d),v=E((startUp+h-1)*9)*(.5+.5*sin(a));if(i){g.globalAlpha=.84*v;g.strokeStyle='#e4f7ff';g.lineWidth=1.25*u;g.lineTo(x,y);g.stroke()}g.beginPath();g.moveTo(x,y)}g.globalAlpha=1;
+for(let i=0;i<440;i++){let h=i/440,a=h*36-rot*2,r=.407*h+.014,z=r*sin(a),d=1/(1-.18*z),x=X+S*r*cos(a)*d,y=Y+S*(.54+(h-.54+.092*z)*d),v=E((startUp+h-1)*9)*(.5+.5*sin(a));if(i){g.globalAlpha=.84*v*show;g.strokeStyle='#e4f7ff';g.lineWidth=1.25*u;g.lineTo(x,y);g.stroke()}g.beginPath();g.moveTo(x,y)}g.globalAlpha=1;
 let peak=hasLoop?1-scatter:E((t-.56)/.54)*(1-scatter)*end;
 pt(X,Y,S*.52,0,peak*.47+pulse*.5);pt(X,Y,S*.18,1,peak);flare(X,Y,u*(60+7*sin(4*t)),peak);g.save();g.translate(X,Y);g.fillStyle='#f1fcff';g.shadowColor='#85dfff';g.shadowBlur=15*u;g.globalAlpha=peak;g.beginPath();for(let i=0;i<10;i++){let a=i*PI/5-PI/2,r=u*(i%2?10:24);g.lineTo(r*cos(a),r*sin(a))}g.fill();g.restore();
 for(let i=0;i<1150;i++){let a=i*2.4,r=(t/3.5+i%3/3)%1,x=X+S*r*.82*cos(a),y=cy+S*(.046+.108*r*sin(a));pt(x,y,7*u,2,.53*sin(r*PI)**2)}
 if(t>10.65&&t<13.7){let age=t-10.65;
 for(let i=0;i<760;i++){let a=i*2.39996,b=sin(i*64.2),r=S*(.05+.39*b*b)*(1-exp(-age*1.8)),x=X+r*cos(a),y=Y+r*sin(a)*.41+S*.12*age*age,v=(1-E((age-.24-.3*b)/1.98))*(.6+.4*sin(i+t*11));pt(x,y,u*(i%9?8:19),i%3?1:2,v);if(i%41===0)flare(x,y,u*16,v)}}
-if(t>.95&&t<3.3){for(let i=0;i<340;i++){let p=cl((t-.95-i*.002)/1.32),v=sin(PI*p),x=X+(center-X)*p+S*.025*sin(i*3)*v,y=Y+(H*(small?.11:.39)-Y)*p-S*.165*v+S*.028*cos(i*7)*v;pt(x,y,u*(i?13:128),1,(1-i/340)*(1-E((t-2.24)/.84)));if(!i)flare(x,y,u*34,1-E((t-2.18)/.3))}}
+if(t>.95&&t<3.3){for(let i=0;i<340;i++){let p=cl((t-.95-i*.002)/1.32),v=sin(PI*p),x=X+S*.31*sin(T*p)*v+S*.025*sin(i*3)*v,y=Y+(H*(small?.39:.39)-Y)*p-S*.165*v+S*.028*cos(i*7)*v;pt(x,y,u*(i?13:128),1,(1-i/340)*(1-E((t-2.24)/.84)));if(!i)flare(x,y,u*34,1-E((t-2.18)/.3))}}
 
-if(scatter){pt(W/2,H/2,S*.76,0,.48*scatter);flare(W/2,H/2,u*95,scatter)}for(let [s,x,y,k] of cues)boom(W*(small?(x<.5?.18:.82):x),H*(small?.49:y),t-s,k);
+for(let [s,x,y,k] of cues)boom(W*(small?(x<.5?.18:.82):x),H*(small?.23:y),t-s,k);
 for(let [s,x,y] of bursts)boom(x,y,(performance.now()-s)/1000,0);
 
-if(t>1.4&&t<9.5){
-let unit=Math.min(H*.00122,W*.46/Math.max(400,words.length*132)),base=H*(small?.11:.388);
+if(t>1.4&&t<8.86){
+let unit=Math.min(H*.00156,W*.61/Math.max(400,words.length*132)),base=H*.361;
 for(let i=0;i<targets.length;i++){
-let [x,y]=targets[i],a=i*2.39996,b=sin(i*73.13),p=E((t-1.42-.45*(x/W+.5)-.19*b)/1.06),q=E((t-8.45-.22*b-.3*x/W)/1.08),f=1-p+q,phase=a+t*2.3;
-let xx=center+x*p+.56*unit*sin(phase)+(X-center)*(1-p)+S*.09*sin(a)*sin(p*PI)+q*(X-center-x+.23*S*b),yy=base+y*p+(Y-base)*(1-p)-S*.135*sin(PI*p)+S*.056*sin(a*3)*sin(PI*p)+q*(cy-base-y+.06*S*cos(a))+.57*unit*cos(phase*1.3);
+let [x,y]=targets[i],a=i*2.39996,b=sin(i*73.13),p=E((t-1.42-.45*(x/W+.5)-.19*b)/1.06),q=E((t-7.48-.22*b-.3*x/W)/1.08),f=1-p+q,phase=a+t*2.3;
+let xx=center+x*p+.56*unit*sin(phase)+(X-center)*(1-p)+S*.43*sin(a)*sin(p*PI)+q*(X-center-x+.23*S*b),yy=base+y*p+(Y-base)*(1-p)-S*.135*sin(PI*p)+S*.19*sin(a*3)*sin(PI*p)+q*(cy-base-y+.06*S*cos(a))+.57*unit*cos(phase*1.3);
 let k=.5+.5*sin(a*13+t*4.6),r=Math.max(1.1,unit)*(1.5+1.1*k),intensity=p*(1-q);
 pt(xx,yy,r*3.95,i%5?1:0,(.44+.68*k)*intensity);
 if(i%8===0)pt(xx,yy,r*10,0,(.18+.16*k)*intensity);
 if(i%31===0&&k>.77)flare(xx,yy,r*5,(k-.77)*4*intensity);
 if(f>.03&&i%3===0)for(let j=1;j<6;j++)pt(xx+j*f*W*.005,yy+j*f*H*.004*cos(phase),r*3,0,(6-j)*.098*intensity)
 }
-let z=Math.min(H*.0007,W*(small?.00061:.00039)),fy=H*(small?.23:.547);
+let z=Math.min(H*.00092,W*.00074),fy=H*.554;
 for(let i=0;i<frost.length;i++){
-let [x,y]=frost[i],p=E((t-2.18-.00076*x+.12*sin(i*5))/.86),q=E((t-8.36+.13*cos(i))/.79),v=p*(1-q),w=.5+.5*sin(i*37+t*5),xx=center+x*z+z*(.66*sin(i+t*2)+(1-v)*125*cos(i)),yy=fy+y*z+z*((1-p)*246-q*315+.63*sin(i+t*3));
+let [x,y]=frost[i],p=E((t-2.18-.00076*x+.12*sin(i*5))/.86),q=E((t-7.4+.13*cos(i))/.79),v=p*(1-q),w=.5+.5*sin(i*37+t*5),xx=center+x*z+z*(.66*sin(i+t*2)+(1-v)*125*cos(i)),yy=fy+y*z+z*((1-p)*246-q*315+.63*sin(i+t*3));
 pt(xx,yy,z*(13+6*w),i%4?2:1,v*(.94+.58*w));if(i%9===0)pt(xx,yy,z*33,2,v*.33);if(i%73===0)flare(xx,yy,z*14,w*v)}
 for(let side of [-1,1]){
-let cx=center+side*451*z,open=E((t-2.45)/.83)*(1-E((t-8.48)/.68));
+let cx=center+side*451*z,open=E((t-2.45)/.83)*(1-E((t-7.42)/.68));
 for(let j=0;j<6;j++){let a=j*PI/3+t*T/14;
 for(let k=0;k<=22;k++){let r=k*3*z*open,xx=cx+r*cos(a),yy=fy+r*sin(a);
 pt(xx,yy,z*14,k%5?2:1,open*.85);
